@@ -1,0 +1,157 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: qa-agent-worker
+  namespace: qa-agent
+  labels:
+    app: qa-agent-worker
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: qa-agent-worker
+  template:
+    metadata:
+      labels:
+        app: qa-agent-worker
+      annotations:
+        secrets-store.csi.k8s.io/reload: "true"
+    spec:
+      serviceAccountName: qa-agent-workload
+      containers:
+        - name: worker
+          image: us-central1-docker.pkg.dev/qa-analyst-agent/qa-agent-docker/qa-agent-worker:latest
+          env:
+            - name: APP_ENV
+              value: "production"
+            - name: TEMPORAL_ADDRESS
+              valueFrom:
+                secretKeyRef:
+                  name: qa-agent-secrets
+                  key: TEMPORAL_ADDRESS
+            - name: TEMPORAL_NAMESPACE
+              value: "qa-agent-dev"
+            - name: TEMPORAL_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: qa-agent-secrets
+                  key: TEMPORAL_API_KEY
+            - name: TEMPORAL_TLS_CERT_PATH
+              value: "/secrets/temporal-tls.crt"
+            - name: TEMPORAL_TLS_KEY_PATH
+              value: "/secrets/temporal-tls.key"
+            - name: DB_HOST
+              value: "/cloudsql/qa-analyst-agent:us-central1:qa-agent-db"
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_NAME
+              value: "qa_agent"
+            - name: DB_USER
+              value: "qa_agent_user"
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: qa-agent-secrets
+                  key: DB_PASSWORD
+            - name: PUBSUB_PROJECT_ID
+              value: "qa-analyst-agent"
+            - name: GCS_BUCKET_ARTIFACTS
+              value: "qa-agent-artifacts"
+            - name: GCS_BUCKET_TEST_RESULTS
+              value: "qa-agent-test-results"
+            - name: PINECONE_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: qa-agent-secrets
+                  key: PINECONE_API_KEY
+            - name: PINECONE_ENVIRONMENT
+              value: "us-east-1-aws"
+            - name: PINECONE_INDEX_NAME
+              value: "qa-agent-knowledge"
+            - name: PINECONE_HOST
+              value: "https://qa-agent-knowledge-iebz0lr.svc.aped-4627-b74a.pinecone.io"
+            - name: GOOGLE_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: qa-agent-secrets
+                  key: GOOGLE_API_KEY
+            - name: SLACK_BOT_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: qa-agent-secrets
+                  key: SLACK_BOT_TOKEN
+            - name: SLACK_SIGNING_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: qa-agent-secrets
+                  key: SLACK_SIGNING_SECRET
+            - name: SLACK_APP_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: qa-agent-secrets
+                  key: SLACK_APP_TOKEN
+            - name: JIRA_API_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: qa-agent-secrets
+                  key: JIRA_API_TOKEN
+            - name: GITHUB_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: qa-agent-secrets
+                  key: GITHUB_TOKEN
+            - name: CONFLUENCE_API_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: qa-agent-secrets
+                  key: CONFLUENCE_API_TOKEN
+            - name: LANGFUSE_PUBLIC_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: qa-agent-secrets
+                  key: LANGFUSE_PUBLIC_KEY
+            - name: LANGFUSE_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: qa-agent-secrets
+                  key: LANGFUSE_SECRET_KEY
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: "https://otel-collector:4317"
+            - name: PLAYWRIGHT_BROWSERS_PATH
+              value: "/ms-playwright"
+          volumeMounts:
+            - name: secrets
+              mountPath: "/secrets"
+              readOnly: true
+            - name: cloudsql
+              mountPath: "/cloudsql"
+          resources:
+            requests:
+              memory: "1Gi"
+              cpu: "500m"
+            limits:
+              memory: "2Gi"
+              cpu: "1000m"
+      volumes:
+        - name: secrets
+          csi:
+            driver: secrets-store.csi.k8s.io
+            readOnly: true
+            volumeAttributes:
+              secretProviderClass: qa-agent-secrets
+        - name: cloudsql
+          emptyDir: {}
+      # Cloud SQL Proxy sidecar
+      - name: cloudsql-proxy
+        image: gcr.io/cloud-sql-connectors/cloud-sql-proxy:2.8.0
+        args:
+          - "--structured-logs"
+          - "--port=5432"
+          - "qa-analyst-agent:us-central1:qa-agent-db"
+        volumeMounts:
+          - name: cloudsql
+            mountPath: "/cloudsql"
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "50m"

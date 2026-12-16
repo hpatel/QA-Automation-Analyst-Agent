@@ -1,0 +1,81 @@
+# Dockerfile for QA Agent Worker Service
+# Runs Temporal workers and background tasks
+
+# =============================================================================
+# Build Stage
+# =============================================================================
+FROM python:3.11-slim AS builder
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install uv for fast dependency installation
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
+
+# Set working directory
+WORKDIR /app
+
+# Copy dependency files
+COPY pyproject.toml uv.lock* ./
+
+# Install dependencies (including dev for playwright)
+RUN uv sync --frozen
+
+# Install Playwright browsers
+RUN uv run playwright install --with-deps chromium
+
+# =============================================================================
+# Runtime Stage
+# =============================================================================
+FROM python:3.11-slim AS runtime
+
+# Install runtime dependencies including Playwright deps
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    curl \
+    libnss3 \
+    libnspr4 \
+    libatk1.0-0 \
+    libatk-bridge2.0-0 \
+    libcups2 \
+    libdrm2 \
+    libxkbcommon0 \
+    libxcomposite1 \
+    libxdamage1 \
+    libxfixes3 \
+    libxrandr2 \
+    libgbm1 \
+    libasound2 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create non-root user
+RUN groupadd -r qaagent && useradd -r -g qaagent qaagent
+
+# Set working directory
+WORKDIR /app
+
+# Copy installed packages from builder
+COPY --from=builder /app/.venv /app/.venv
+
+# Copy Playwright browsers
+COPY --from=builder /root/.cache/ms-playwright /ms-playwright
+
+# Copy application code
+COPY src/ ./src/
+COPY config/ ./config/
+
+# Set ownership
+RUN chown -R qaagent:qaagent /app /ms-playwright
+
+# Switch to non-root user
+USER qaagent
+
+# Add virtual environment to PATH
+ENV PATH="/app/.venv/bin:$PATH"
+ENV PLAYWRIGHT_BROWSERS_PATH="/ms-playwright"
+
+# Run the worker
+CMD ["python", "-m", "qa_agent.workers.main"]

@@ -1,0 +1,94 @@
+# Development Environment Configuration
+# This file is loaded in addition to .env for development-specific settings
+
+app:
+  env: development
+  debug: true
+  log_level: DEBUG
+
+api:
+  host: "0.0.0.0"
+  port: 8080
+  workers: 1
+  reload: true
+
+temporal:
+  address: "localhost:7233"  # Local Temporal for development
+  namespace: "qa-agent-dev"
+  api_key: ""  # Not needed for local
+  tls_enabled: false
+
+database:
+  host: "localhost"
+  port: 5432
+  name: "qa_agent_dev"
+  user: "postgres"
+  password: "postgres"
+  pool_size: 5
+  max_overflow: 10
+
+pubsub:
+  emulator_host: "localhost:8085"
+  project_id: "qa-analyst-agent-dev"
+  topic_issues: "qa-agent-issues-dev"
+  topic_workflows: "qa-agent-workflows-dev"
+  subscription_worker: "qa-agent-worker-sub-dev"
+
+storage:
+  bucket_artifacts: "qa-agent-artifacts-dev"
+  bucket_test_results: "qa-agent-test-results-dev"
+  use_emulator: true
+  emulator_host: "localhost:4443"
+
+pinecone:
+  api_key: ""  # Use local mock or dev index
+  environment: "us-central1-gcp"
+  index_name: "qa-agent-knowledge-dev"
+  namespace: "development"
+
+llm:
+  model: "gemini-1.5-flash"  # Cheaper model for dev
+  temperature: 0.1
+  max_tokens: 4096
+
+slack:
+  bot_token: ""
+  signing_secret: ""
+  app_token: ""
+  channels_monitored: []
+
+jira:
+  url: ""
+  username: ""
+  api_token: ""
+  project_key: "QA"
+
+github:
+  token: ""
+  org: ""
+  webhook_secret: ""
+
+confluence:
+  url: ""
+  username: ""
+  api_token: ""
+  space_key: "QA"
+
+observability:
+  otel_endpoint: "http://localhost:4317"
+  otel_headers: {}
+  service_name: "qa-agent-dev"
+  langfuse_public_key: ""
+  langfuse_secret_key: ""
+  langfuse_host: "https://cloud.langfuse.com"
+
+test_execution:
+  playwright_browsers_path: "/ms-playwright"
+  pytest_timeout: 300
+  parallel_workers: 2
+
+feature_flags:
+  enable_ui_automation: false
+  enable_test_generation: false
+  enable_pr_creation: false
+  enable_human_approval: true

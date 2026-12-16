@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: qa-agent-ingress
+  namespace: qa-agent
+  annotations:
+    kubernetes.io/ingress.class: "gce"
+    networking.gke.io/managed-certificates: "qa-agent-cert"
+    kubernetes.io/ingress.global-static-ip-name: "qa-agent-ip"
+spec:
+  defaultBackend:
+    service:
+      name: qa-agent-api
+      port:
+        number: 80
+  rules:
+    - host: qa-agent.yourdomain.com
+      http:
+        paths:
+          - path: /*
+            pathType: Prefix
+            backend:
+              service:
+                name: qa-agent-api
+                port:
+                  number: 80

@@ -1,0 +1,140 @@
+# Docker Compose for Local Development
+# Provides local instances of all required services
+
+version: "3.9"
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:16-alpine
+    container_name: qa-agent-postgres
+    environment:
+      POSTGRES_DB: qa_agent_dev
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Temporal Server (for local development)
+  temporal:
+    image: temporalio/auto-setup:1.24
+    container_name: qa-agent-temporal
+    environment:
+      - DB=postgresql
+      - DB_PORT=5432
+      - POSTGRES_USER=postgres
+      - POSTGRES_PWD=postgres
+      - POSTGRES_SEEDS=postgres
+      - DEFAULT_NAMESPACE=qa-agent-dev
+    ports:
+      - "7233:7233"
+      - "8233:8233"  # Temporal Web UI
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - temporal_data:/etc/temporal
+
+  # Pub/Sub Emulator
+  pubsub:
+    image: gcr.io/google.com/cloudsdktool/cloud-sdk:emulators
+    container_name: qa-agent-pubsub
+    command: gcloud beta emulators pubsub start --project=qa-analyst-agent-dev --host-port=0.0.0.0:8085
+    ports:
+      - "8085:8085"
+
+  # GCS Emulator (using fake-gcs-server)
+  gcs:
+    image: fsouza/fake-gcs-server:latest
+    container_name: qa-agent-gcs
+    environment:
+      - SCHEME=http
+      - PORT=4443
+      - DATA_DIR=/data
+    ports:
+      - "4443:4443"
+    volumes:
+      - gcs_data:/data
+
+  # API Service
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: qa-agent-api
+    environment:
+      - APP_ENV=development
+      - LOG_LEVEL=DEBUG
+      - TEMPORAL_ADDRESS=temporal:7233
+      - TEMPORAL_NAMESPACE=qa-agent-dev
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=qa_agent_dev
+      - DB_USER=postgres
+      - DB_PASSWORD=postgres
+      - PUBSUB_EMULATOR_HOST=pubsub:8085
+      - PUBSUB_PROJECT_ID=qa-analyst-agent-dev
+      - GCS_USE_EMULATOR=true
+      - GCS_EMULATOR_HOST=gcs:4443
+      - GCS_BUCKET_ARTIFACTS=qa-agent-artifacts-dev
+      - GCS_BUCKET_TEST_RESULTS=qa-agent-test-results-dev
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      temporal:
+        condition: service_started
+      pubsub:
+        condition: service_started
+      gcs:
+        condition: service_started
+    volumes:
+      - ./src:/app/src:ro
+      - ./config:/app/config:ro
+
+  # Worker Service
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+    container_name: qa-agent-worker
+    environment:
+      - APP_ENV=development
+      - LOG_LEVEL=DEBUG
+      - TEMPORAL_ADDRESS=temporal:7233
+      - TEMPORAL_NAMESPACE=qa-agent-dev
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=qa_agent_dev
+      - DB_USER=postgres
+      - DB_PASSWORD=postgres
+      - PUBSUB_EMULATOR_HOST=pubsub:8085
+      - PUBSUB_PROJECT_ID=qa-analyst-agent-dev
+      - GCS_USE_EMULATOR=true
+      - GCS_EMULATOR_HOST=gcs:4443
+      - PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+    depends_on:
+      postgres:
+        condition: service_healthy
+      temporal:
+        condition: service_started
+      pubsub:
+        condition: service_started
+      gcs:
+        condition: service_started
+    volumes:
+      - ./src:/app/src:ro
+      - ./config:/app/config:ro
+
+volumes:
+  postgres_data:
+  temporal_data:
+  gcs_data:

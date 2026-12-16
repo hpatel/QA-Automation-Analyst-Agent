@@ -1,0 +1,95 @@
+# Production Environment Configuration
+# This file is loaded in addition to .env for production-specific settings
+# All sensitive values MUST come from environment variables or Secret Manager
+
+app:
+  env: production
+  debug: false
+  log_level: INFO
+
+api:
+  host: "0.0.0.0"
+  port: 8080
+  workers: 4
+  reload: false
+
+temporal:
+  address: "${TEMPORAL_ADDRESS}"
+  namespace: "${TEMPORAL_NAMESPACE}"
+  api_key: "${TEMPORAL_API_KEY}"
+  tls_enabled: true
+  tls_cert_path: "${TEMPORAL_TLS_CERT_PATH}"
+  tls_key_path: "${TEMPORAL_TLS_KEY_PATH}"
+
+database:
+  host: "${DB_HOST}"
+  port: ${DB_PORT}
+  name: "${DB_NAME}"
+  user: "${DB_USER}"
+  password: "${DB_PASSWORD}"
+  pool_size: ${DB_POOL_SIZE}
+  max_overflow: ${DB_MAX_OVERFLOW}
+
+pubsub:
+  project_id: "${PUBSUB_PROJECT_ID}"
+  topic_issues: "${PUBSUB_TOPIC_ISSUES}"
+  topic_workflows: "${PUBSUB_TOPIC_WORKFLOWS}"
+  subscription_worker: "${PUBSUB_SUBSCRIPTION_WORKER}"
+
+storage:
+  bucket_artifacts: "${GCS_BUCKET_ARTIFACTS}"
+  bucket_test_results: "${GCS_BUCKET_TEST_RESULTS}"
+  use_emulator: false
+
+pinecone:
+  api_key: "${PINECONE_API_KEY}"
+  environment: "${PINECONE_ENVIRONMENT}"
+  index_name: "${PINECONE_INDEX_NAME}"
+  namespace: "${PINECONE_NAMESPACE}"
+
+llm:
+  model: "${GEMINI_MODEL}"
+  temperature: ${GEMINI_TEMPERATURE}
+  max_tokens: ${GEMINI_MAX_TOKENS}
+
+slack:
+  bot_token: "${SLACK_BOT_TOKEN}"
+  signing_secret: "${SLACK_SIGNING_SECRET}"
+  app_token: "${SLACK_APP_TOKEN}"
+  channels_monitored: "${SLACK_CHANNELS_MONITORED}"
+
+jira:
+  url: "${JIRA_URL}"
+  username: "${JIRA_USERNAME}"
+  api_token: "${JIRA_API_TOKEN}"
+  project_key: "${JIRA_PROJECT_KEY}"
+
+github:
+  token: "${GITHUB_TOKEN}"
+  org: "${GITHUB_ORG}"
+  webhook_secret: "${GITHUB_WEBHOOK_SECRET}"
+
+confluence:
+  url: "${CONFLUENCE_URL}"
+  username: "${CONFLUENCE_USERNAME}"
+  api_token: "${CONFLUENCE_API_TOKEN}"
+  space_key: "${CONFLUENCE_SPACE_KEY}"
+
+observability:
+  otel_endpoint: "${OTEL_EXPORTER_OTLP_ENDPOINT}"
+  otel_headers: "${OTEL_EXPORTER_OTLP_HEADERS}"
+  service_name: "${OTEL_SERVICE_NAME}"
+  langfuse_public_key: "${LANGFUSE_PUBLIC_KEY}"
+  langfuse_secret_key: "${LANGFUSE_SECRET_KEY}"
+  langfuse_host: "${LANGFUSE_HOST}"
+
+test_execution:
+  playwright_browsers_path: "${PLAYWRIGHT_BROWSERS_PATH}"
+  pytest_timeout: ${PYTEST_TIMEOUT}
+  parallel_workers: ${TEST_PARALLEL_WORKERS}
+
+feature_flags:
+  enable_ui_automation: ${ENABLE_UI_AUTOMATION}
+  enable_test_generation: ${ENABLE_TEST_GENERATION}
+  enable_pr_creation: ${ENABLE_PR_CREATION}
+  enable_human_approval: ${ENABLE_HUMAN_APPROVAL}
