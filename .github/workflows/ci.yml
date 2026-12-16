@@ -9,9 +9,12 @@ on:
   pull_request:
     branches: [main, develop]
 
+permissions:
+  contents: read
+
 env:
   PYTHON_VERSION: "3.11"
-  UV_VERSION: "latest"
+  UV_VERSION: "0.5.11"
 
 jobs:
   # ---------------------------------------------------------------------------
@@ -35,7 +38,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
-          cache: uv
 
       - name: Install dependencies
         run: uv sync --frozen --all-extras
@@ -70,7 +72,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
-          cache: uv
 
       - name: Install dependencies
         run: uv sync --frozen --all-extras
@@ -108,16 +109,16 @@ jobs:
       temporal:
         image: temporalio/auto-setup:1.24
         env:
-          - DB=postgresql
-          - DB_PORT=5432
-          - POSTGRES_USER=postgres
-          - POSTGRES_PWD=postgres
-          - POSTGRES_SEEDS=postgres
-          - DEFAULT_NAMESPACE=qa-agent-test
+          DB: postgresql
+          DB_PORT: 5432
+          POSTGRES_USER: postgres
+          POSTGRES_PWD: postgres
+          POSTGRES_SEEDS: postgres
+          DEFAULT_NAMESPACE: qa-agent-test
         ports:
           - 7233:7233
         options: >-
-          --health-cmd "curl -f http://localhost:8233/health"
+          --health-cmd "temporal operator cluster health --address localhost:7233"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 10
@@ -135,7 +136,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
-          cache: uv
 
       - name: Install dependencies
         run: uv sync --frozen --all-extras
@@ -212,15 +212,15 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
-          cache: uv
 
       - name: Install dependencies
         run: uv sync --frozen --all-extras
 
       - name: Run pip-audit
-        run: uv run pip-audit --desc --format=json --output=pip-audit.json || true
+        run: uv run pip-audit --desc --format=json --output=pip-audit.json
 
       - name: Upload audit results
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: pip-audit-results
@@ -241,6 +241,7 @@ jobs:
     if: always()
     steps:
       - name: Check job statuses
+        shell: bash
         run: |
           echo "Lint & Type Check: ${{ needs.lint-and-typecheck.result }}"
           echo "Unit Tests: ${{ needs.unit-tests.result }}"
@@ -251,7 +252,8 @@ jobs:
           if [[ "${{ needs.lint-and-typecheck.result }}" != "success" ]] || \
              [[ "${{ needs.unit-tests.result }}" != "success" ]] || \
              [[ "${{ needs.integration-tests.result }}" != "success" ]] || \
-             [[ "${{ needs.docker-build.result }}" != "success" ]]; then
+             [[ "${{ needs.docker-build.result }}" != "success" ]] || \
+             [[ "${{ needs.security-scan.result }}" != "success" ]]; then
             echo "::error::One or more required checks failed"
             exit 1
           fi
