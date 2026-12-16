@@ -72,13 +72,13 @@ services:
     environment:
       - APP_ENV=development
       - LOG_LEVEL=DEBUG
-      - TEMPORAL_ADDRESS=temporal:7233
-      - TEMPORAL_NAMESPACE=qa-agent-dev
-      - DB_HOST=postgres
-      - DB_PORT=5432
-      - DB_NAME=qa_agent_dev
-      - DB_USER=postgres
-      - DB_PASSWORD=postgres
+      - TEMPORAL__ADDRESS=temporal:7233
+      - TEMPORAL__NAMESPACE=qa-agent-dev
+      - DATABASE__HOST=postgres
+      - DATABASE__PORT=5432
+      - DATABASE__NAME=qa_agent_dev
+      - DATABASE__USER=postgres
+      - DATABASE__PASSWORD=postgres
       - PUBSUB_EMULATOR_HOST=pubsub:8085
       - PUBSUB_PROJECT_ID=qa-analyst-agent-dev
       - GCS_USE_EMULATOR=true
@@ -109,13 +109,13 @@ services:
     environment:
       - APP_ENV=development
       - LOG_LEVEL=DEBUG
-      - TEMPORAL_ADDRESS=temporal:7233
-      - TEMPORAL_NAMESPACE=qa-agent-dev
-      - DB_HOST=postgres
-      - DB_PORT=5432
-      - DB_NAME=qa_agent_dev
-      - DB_USER=postgres
-      - DB_PASSWORD=postgres
+      - TEMPORAL__ADDRESS=temporal:7233
+      - TEMPORAL__NAMESPACE=qa-agent-dev
+      - DATABASE__HOST=postgres
+      - DATABASE__PORT=5432
+      - DATABASE__NAME=qa_agent_dev
+      - DATABASE__USER=postgres
+      - DATABASE__PASSWORD=postgres
       - PUBSUB_EMULATOR_HOST=pubsub:8085
       - PUBSUB_PROJECT_ID=qa-analyst-agent-dev
       - GCS_USE_EMULATOR=true

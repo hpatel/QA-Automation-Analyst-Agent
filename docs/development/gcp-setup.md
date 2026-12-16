@@ -658,21 +658,21 @@ spec:
           env:
             - name: APP_ENV
               value: "production"
-            - name: TEMPORAL_ADDRESS
+            - name: TEMPORAL__ADDRESS
               valueFrom:
                 secretKeyRef:
                   name: qa-agent-secrets
-                  key: TEMPORAL_ADDRESS
-            - name: TEMPORAL_NAMESPACE
+                  key: TEMPORAL__ADDRESS
+            - name: TEMPORAL__NAMESPACE
               value: "qa-agent-dev"
-            - name: TEMPORAL_API_KEY
+            - name: TEMPORAL__API_KEY
               valueFrom:
                 secretKeyRef:
                   name: qa-agent-secrets
-                  key: TEMPORAL_API_KEY
-            - name: TEMPORAL_TLS_CERT_PATH
+                  key: TEMPORAL__API_KEY
+            - name: TEMPORAL__TLS_CERT_PATH
               value: "/secrets/temporal-tls.crt"
-            - name: TEMPORAL_TLS_KEY_PATH
+            - name: TEMPORAL__TLS_KEY_PATH
               value: "/secrets/temporal-tls.key"
             - name: DB_HOST
               value: "/cloudsql/qa-analyst-agent:us-central1:qa-agent-db"
@@ -840,21 +840,21 @@ spec:
           env:
             - name: APP_ENV
               value: "production"
-            - name: TEMPORAL_ADDRESS
+            - name: TEMPORAL__ADDRESS
               valueFrom:
                 secretKeyRef:
                   name: qa-agent-secrets
-                  key: TEMPORAL_ADDRESS
-            - name: TEMPORAL_NAMESPACE
+                  key: TEMPORAL__ADDRESS
+            - name: TEMPORAL__NAMESPACE
               value: "qa-agent-dev"
-            - name: TEMPORAL_API_KEY
+            - name: TEMPORAL__API_KEY
               valueFrom:
                 secretKeyRef:
                   name: qa-agent-secrets
-                  key: TEMPORAL_API_KEY
-            - name: TEMPORAL_TLS_CERT_PATH
+                  key: TEMPORAL__API_KEY
+            - name: TEMPORAL__TLS_CERT_PATH
               value: "/secrets/temporal-tls.crt"
-            - name: TEMPORAL_TLS_KEY_PATH
+            - name: TEMPORAL__TLS_KEY_PATH
               value: "/secrets/temporal-tls.key"
             - name: DB_HOST
               value: "/cloudsql/qa-analyst-agent:us-central1:qa-agent-db"

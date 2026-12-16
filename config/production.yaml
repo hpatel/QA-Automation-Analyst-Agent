@@ -14,12 +14,12 @@ api:
   reload: false
 
 temporal:
-  address: "${TEMPORAL_ADDRESS}"
-  namespace: "${TEMPORAL_NAMESPACE}"
-  api_key: "${TEMPORAL_API_KEY}"
+  address: "${TEMPORAL__ADDRESS}"
+  namespace: "${TEMPORAL__NAMESPACE}"
+  api_key: "${TEMPORAL__API_KEY}"
   tls_enabled: true
-  tls_cert_path: "${TEMPORAL_TLS_CERT_PATH}"
-  tls_key_path: "${TEMPORAL_TLS_KEY_PATH}"
+  tls_cert_path: "${TEMPORAL__TLS_CERT_PATH}"
+  tls_key_path: "${TEMPORAL__TLS_KEY_PATH}"
 
 database:
   host: "${DB_HOST}"
