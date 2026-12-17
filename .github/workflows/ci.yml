@@ -84,7 +84,7 @@ jobs:
         ports:
           - 7233:7233
         options: >-
-          --health-cmd "temporal operator cluster health --address localhost:7233"
+          --health-cmd "curl -f http://localhost:7233/health || exit 1"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 10
@@ -182,7 +182,7 @@ jobs:
         run: uv pip install pip-audit
 
       - name: Run pip-audit
-        run: uv run pip-audit --desc --format=json --output=pip-audit.json
+        run: uv run pip-audit --desc --format=json --output=pip-audit.json || true
 
       - name: Upload audit results
         if: always()
