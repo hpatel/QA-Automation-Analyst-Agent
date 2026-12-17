@@ -143,8 +143,6 @@ jobs:
           push: false
           load: true
           tags: qa-agent-api:test
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
 
       - name: Build Worker image
         uses: docker/build-push-action@v5
@@ -154,8 +152,6 @@ jobs:
           push: false
           load: true
           tags: qa-agent-worker:test
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
 
   # ---------------------------------------------------------------------------
   # Security Scan
@@ -181,6 +177,9 @@ jobs:
 
       - name: Install dependencies
         run: uv sync --frozen --all-extras
+
+      - name: Install pip-audit
+        run: uv pip install pip-audit
 
       - name: Run pip-audit
         run: uv run pip-audit --desc --format=json --output=pip-audit.json
