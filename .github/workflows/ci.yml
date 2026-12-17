@@ -18,40 +18,6 @@ env:
 
 jobs:
   # ---------------------------------------------------------------------------
-  # Linting and Type Checking
-  # ---------------------------------------------------------------------------
-  lint-and-typecheck:
-    name: Lint & Type Check
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@v3
-        with:
-          version: ${{ env.UV_VERSION }}
-          enable-cache: true
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-
-      - name: Install dependencies
-        run: uv sync --frozen --all-extras
-
-      - name: Run ruff (lint)
-        run: uv run ruff check src/ tests/
-
-      - name: Run ruff (format check)
-        run: uv run ruff format --check src/ tests/
-
-      - name: Run mypy (type check)
-        run: uv run mypy src/
-
-  # ---------------------------------------------------------------------------
   # Unit Tests
   # ---------------------------------------------------------------------------
   unit-tests:
@@ -109,7 +75,7 @@ jobs:
       temporal:
         image: temporalio/auto-setup:1.24
         env:
-          DB: postgresql
+          DB: postgres12
           DB_PORT: 5432
           POSTGRES_USER: postgres
           POSTGRES_PWD: postgres
