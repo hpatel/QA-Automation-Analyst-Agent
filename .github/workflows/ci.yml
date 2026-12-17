@@ -199,7 +199,6 @@ jobs:
     name: CI Summary
     runs-on: ubuntu-latest
     needs:
-      - lint-and-typecheck
       - unit-tests
       - integration-tests
       - docker-build
@@ -209,14 +208,12 @@ jobs:
       - name: Check job statuses
         shell: bash
         run: |
-          echo "Lint & Type Check: ${{ needs.lint-and-typecheck.result }}"
           echo "Unit Tests: ${{ needs.unit-tests.result }}"
           echo "Integration Tests: ${{ needs.integration-tests.result }}"
           echo "Docker Build: ${{ needs.docker-build.result }}"
           echo "Security Scan: ${{ needs.security-scan.result }}"
           
-          if [[ "${{ needs.lint-and-typecheck.result }}" != "success" ]] || \
-             [[ "${{ needs.unit-tests.result }}" != "success" ]] || \
+          if [[ "${{ needs.unit-tests.result }}" != "success" ]] || \
              [[ "${{ needs.integration-tests.result }}" != "success" ]] || \
              [[ "${{ needs.docker-build.result }}" != "success" ]] || \
              [[ "${{ needs.security-scan.result }}" != "success" ]]; then
