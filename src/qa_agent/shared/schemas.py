@@ -111,6 +111,7 @@ class IssueBase(BaseModel):
     source_ref: str = Field(..., description="Reference in source system")
     title: str = Field(..., max_length=500)
     description: str | None = None
+    correlation_id: UUID = Field(default_factory=uuid4)
     category: IssueCategory
     severity: IssueSeverity
     priority: IssuePriority

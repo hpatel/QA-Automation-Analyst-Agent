@@ -62,6 +62,7 @@ class IssueIntakeService:
                 source_ref=message.source_ref,
                 title=message.title,
                 description=message.description,
+                correlation_id=message.correlation_id,
                 category=category,
                 severity=severity,
                 priority=priority,

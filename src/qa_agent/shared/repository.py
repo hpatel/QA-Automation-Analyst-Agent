@@ -32,6 +32,7 @@ class IssueRepository:
         issue = Issue(**data.model_dump())
         self.session.add(issue)
         await self.session.flush()
+        await self.session.commit()
         await self.session.refresh(issue)
         return issue
 

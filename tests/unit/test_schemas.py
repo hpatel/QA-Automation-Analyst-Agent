@@ -93,6 +93,7 @@ class TestIssueSchemas:
         )
         assert issue.title == "Test issue"
         assert issue.category == IssueCategory.APPLICATION_DEFECT
+        assert issue.correlation_id is not None
 
     def test_issue_create_minimal(self):
         """Test creating issue with minimal fields."""
