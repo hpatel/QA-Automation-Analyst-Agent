@@ -248,7 +248,7 @@ gcloud iam workload-identity-pools providers create-oidc github-provider \
 PROJECT_NUMBER=$(gcloud projects describe $PROJECT_ID --format='value(projectNumber)')
 gcloud iam service-accounts add-iam-policy-binding github-actions@$PROJECT_ID.iam.gserviceaccount.com \
     --role="roles/iam.workloadIdentityUser" \
-    --member="principalSet://iam.googleapis.com/projects/$PROJECT_NUMBER/locations/global/workloadIdentityPools/github-actions-pool/attribute.repository/hpatel/QA-Automation-Analyst-Agent" \
+    --member="principalSet://iam.googleapis.com/projects/$PROJECT_NUMBER/locations/global/workloadIdentityPools/github-actions-pool/attribute.repository/Hardik-Patel/QA-Automation-Analyst-Agent" \
     --project=$PROJECT_ID
 
 # Store remaining secrets in Secret Manager
