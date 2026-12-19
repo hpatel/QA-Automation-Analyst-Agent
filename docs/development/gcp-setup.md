@@ -18,8 +18,8 @@ This document describes how to set up the Google Cloud Platform (GCP) developmen
 ### 1. Create/Select Project
 
 ```bash
-# Set project ID (already created: qa-analyst-agent)
-export PROJECT_ID=qa-analyst-agent
+# Set project ID (already created: qa-analyst-agent-517400)
+export PROJECT_ID=qa-analyst-agent-517400
 gcloud config set project $PROJECT_ID
 
 # Enable required APIs
@@ -445,11 +445,11 @@ Add these secrets to GitHub repository (Settings → Secrets → Actions):
 
 | Secret Name | Value |
 |-------------|-------|
-| `GCP_PROJECT_ID` | `qa-analyst-agent` |
+| `GCP_PROJECT_ID` | `qa-analyst-agent-517400` |
 | `GCP_REGION` | `us-central1` |
 | `WIF_PROVIDER` | `projects/<project-number>/locations/global/workloadIdentityPools/github-actions-pool/providers/github-provider` |
-| `WIF_SERVICE_ACCOUNT` | `github-actions@qa-analyst-agent.iam.gserviceaccount.com` |
-| `ARTIFACT_REGISTRY` | `us-central1-docker.pkg.dev/qa-analyst-agent/qa-agent-docker` |
+| `WIF_SERVICE_ACCOUNT` | `github-actions@qa-analyst-agent-517400.iam.gserviceaccount.com` |
+| `ARTIFACT_REGISTRY` | `us-central1-docker.pkg.dev/qa-analyst-agent-517400/qa-agent-docker` |
 
 ## Local Development Setup
 
@@ -461,7 +461,7 @@ gcloud auth login
 gcloud auth application-default login
 
 # Set project
-gcloud config set project qa-analyst-agent
+gcloud config set project qa-analyst-agent-517400
 ```
 
 ### 2. Connect to GKE
@@ -469,7 +469,7 @@ gcloud config set project qa-analyst-agent
 ```bash
 gcloud container clusters get-credentials qa-agent-dev \
     --region=us-central1 \
-    --project=qa-analyst-agent
+    --project=qa-analyst-agent-517400
 ```
 
 ### 3. Run Local Services with Cloud Dependencies
@@ -482,10 +482,10 @@ docker-compose up -d
 Option B: Port-forward to cloud services
 ```bash
 # Cloud SQL Proxy
-cloud-sql-proxy qa-analyst-agent:us-central1:qa-agent-db --port=5432
+cloud-sql-proxy qa-analyst-agent-517400:us-central1:qa-agent-db --port=5432
 
 # Pub/Sub Emulator (local)
-gcloud beta emulators pubsub start --project=qa-analyst-agent-dev --host-port=localhost:8085
+gcloud beta emulators pubsub start --project=qa-analyst-agent-517400-dev --host-port=localhost:8085
 export PUBSUB_EMULATOR_HOST=localhost:8085
 
 # GCS Emulator (local)
@@ -512,14 +512,14 @@ uv run python -m qa_agent.workers.main
 
 ```bash
 # Build API image
-docker build -f Dockerfile.api -t us-central1-docker.pkg.dev/qa-analyst-agent/qa-agent-docker/qa-agent-api:v0.1.0 .
+docker build -f Dockerfile.api -t us-central1-docker.pkg.dev/qa-analyst-agent-517400/qa-agent-docker/qa-agent-api:v0.1.0 .
 
 # Build Worker image
-docker build -f Dockerfile.worker -t us-central1-docker.pkg.dev/qa-analyst-agent/qa-agent-docker/qa-agent-worker:v0.1.0 .
+docker build -f Dockerfile.worker -t us-central1-docker.pkg.dev/qa-analyst-agent-517400/qa-agent-docker/qa-agent-worker:v0.1.0 .
 
 # Push
-docker push us-central1-docker.pkg.dev/qa-analyst-agent/qa-agent-docker/qa-agent-api:v0.1.0
-docker push us-central1-docker.pkg.dev/qa-analyst-agent/qa-agent-docker/qa-agent-worker:v0.1.0
+docker push us-central1-docker.pkg.dev/qa-analyst-agent-517400/qa-agent-docker/qa-agent-api:v0.1.0
+docker push us-central1-docker.pkg.dev/qa-analyst-agent-517400/qa-agent-docker/qa-agent-worker:v0.1.0
 ```
 
 ### 2. Deploy with kubectl
@@ -563,35 +563,35 @@ metadata:
 spec:
   provider: gcp
   parameters:
-    projectID: qa-analyst-agent
+    projectID: qa-analyst-agent-517400
     secrets: |
-      - resourceName: "projects/qa-analyst-agent/secrets/db-password/versions/latest"
+      - resourceName: "projects/qa-analyst-agent-517400/secrets/db-password/versions/latest"
         fileName: "db-password"
-      - resourceName: "projects/qa-analyst-agent/secrets/slack-bot-token/versions/latest"
+      - resourceName: "projects/qa-analyst-agent-517400/secrets/slack-bot-token/versions/latest"
         fileName: "slack-bot-token"
-      - resourceName: "projects/qa-analyst-agent/secrets/slack-signing-secret/versions/latest"
+      - resourceName: "projects/qa-analyst-agent-517400/secrets/slack-signing-secret/versions/latest"
         fileName: "slack-signing-secret"
-      - resourceName: "projects/qa-analyst-agent/secrets/slack-app-token/versions/latest"
+      - resourceName: "projects/qa-analyst-agent-517400/secrets/slack-app-token/versions/latest"
         fileName: "slack-app-token"
-      - resourceName: "projects/qa-analyst-agent/secrets/jira-api-token/versions/latest"
+      - resourceName: "projects/qa-analyst-agent-517400/secrets/jira-api-token/versions/latest"
         fileName: "jira-api-token"
-      - resourceName: "projects/qa-analyst-agent/secrets/github-token/versions/latest"
+      - resourceName: "projects/qa-analyst-agent-517400/secrets/github-token/versions/latest"
         fileName: "github-token"
-      - resourceName: "projects/qa-analyst-agent/secrets/confluence-api-token/versions/latest"
+      - resourceName: "projects/qa-analyst-agent-517400/secrets/confluence-api-token/versions/latest"
         fileName: "confluence-api-token"
-      - resourceName: "projects/qa-analyst-agent/secrets/pinecone-api-key/versions/latest"
+      - resourceName: "projects/qa-analyst-agent-517400/secrets/pinecone-api-key/versions/latest"
         fileName: "pinecone-api-key"
-      - resourceName: "projects/qa-analyst-agent/secrets/google-api-key/versions/latest"
+      - resourceName: "projects/qa-analyst-agent-517400/secrets/google-api-key/versions/latest"
         fileName: "google-api-key"
-      - resourceName: "projects/qa-analyst-agent/secrets/temporal-api-key/versions/latest"
+      - resourceName: "projects/qa-analyst-agent-517400/secrets/temporal-api-key/versions/latest"
         fileName: "temporal-api-key"
-      - resourceName: "projects/qa-analyst-agent/secrets/temporal-tls-cert/versions/latest"
+      - resourceName: "projects/qa-analyst-agent-517400/secrets/temporal-tls-cert/versions/latest"
         fileName: "temporal-tls.crt"
-      - resourceName: "projects/qa-analyst-agent/secrets/temporal-tls-key/versions/latest"
+      - resourceName: "projects/qa-analyst-agent-517400/secrets/temporal-tls-key/versions/latest"
         fileName: "temporal-tls.key"
-      - resourceName: "projects/qa-analyst-agent/secrets/langfuse-public-key/versions/latest"
+      - resourceName: "projects/qa-analyst-agent-517400/secrets/langfuse-public-key/versions/latest"
         fileName: "langfuse-public-key"
-      - resourceName: "projects/qa-analyst-agent/secrets/langfuse-secret-key/versions/latest"
+      - resourceName: "projects/qa-analyst-agent-517400/secrets/langfuse-secret-key/versions/latest"
         fileName: "langfuse-secret-key"
   secretObjects:
     - secretName: qa-agent-secrets
@@ -652,7 +652,7 @@ spec:
       serviceAccountName: qa-agent-workload
       containers:
         - name: api
-          image: us-central1-docker.pkg.dev/qa-analyst-agent/qa-agent-docker/qa-agent-api:v0.1.0
+          image: us-central1-docker.pkg.dev/qa-analyst-agent-517400/qa-agent-docker/qa-agent-api:v0.1.0
           ports:
             - containerPort: 8080
           env:
@@ -675,7 +675,7 @@ spec:
             - name: TEMPORAL__TLS_KEY_PATH
               value: "/secrets/temporal-tls.key"
             - name: DB_HOST
-              value: "/cloudsql/qa-analyst-agent:us-central1:qa-agent-db"
+              value: "/cloudsql/qa-analyst-agent-517400:us-central1:qa-agent-db"
             - name: DB_PORT
               value: "5432"
             - name: DB_NAME
@@ -688,7 +688,7 @@ spec:
                   name: qa-agent-secrets
                   key: DB_PASSWORD
             - name: PUBSUB_PROJECT_ID
-              value: "qa-analyst-agent"
+              value: "qa-analyst-agent-517400"
             - name: GCS_BUCKET_ARTIFACTS
               value: "qa-agent-artifacts"
             - name: GCS_BUCKET_TEST_RESULTS
@@ -789,7 +789,7 @@ spec:
         args:
           - "--structured-logs"
           - "--port=5432"
-          - "qa-analyst-agent:us-central1:qa-agent-db"
+          - "qa-analyst-agent-517400:us-central1:qa-agent-db"
         volumeMounts:
           - name: cloudsql
             mountPath: "/cloudsql"
@@ -836,7 +836,7 @@ spec:
       serviceAccountName: qa-agent-workload
       containers:
         - name: worker
-          image: us-central1-docker.pkg.dev/qa-analyst-agent/qa-agent-docker/qa-agent-worker:v0.1.0
+          image: us-central1-docker.pkg.dev/qa-analyst-agent-517400/qa-agent-docker/qa-agent-worker:v0.1.0
           env:
             - name: APP_ENV
               value: "production"
@@ -857,7 +857,7 @@ spec:
             - name: TEMPORAL__TLS_KEY_PATH
               value: "/secrets/temporal-tls.key"
             - name: DB_HOST
-              value: "/cloudsql/qa-analyst-agent:us-central1:qa-agent-db"
+              value: "/cloudsql/qa-analyst-agent-517400:us-central1:qa-agent-db"
             - name: DB_PORT
               value: "5432"
             - name: DB_NAME
@@ -870,7 +870,7 @@ spec:
                   name: qa-agent-secrets
                   key: DB_PASSWORD
             - name: PUBSUB_PROJECT_ID
-              value: "qa-analyst-agent"
+              value: "qa-analyst-agent-517400"
             - name: GCS_BUCKET_ARTIFACTS
               value: "qa-agent-artifacts"
             - name: GCS_BUCKET_TEST_RESULTS
@@ -961,7 +961,7 @@ spec:
         args:
           - "--structured-logs"
           - "--port=5432"
-          - "qa-analyst-agent:us-central1:qa-agent-db"
+          - "qa-analyst-agent-517400:us-central1:qa-agent-db"
         volumeMounts:
           - name: cloudsql
             mountPath: "/cloudsql"

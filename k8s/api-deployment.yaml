@@ -20,7 +20,7 @@ spec:
       serviceAccountName: qa-agent-workload
       containers:
         - name: api
-          image: us-central1-docker.pkg.dev/qa-analyst-agent/qa-agent-docker/qa-agent-api:latest
+          image: us-central1-docker.pkg.dev/qa-analyst-agent-517400/qa-agent-docker/qa-agent-api:latest
           ports:
             - containerPort: 8080
           env:
@@ -43,7 +43,7 @@ spec:
             - name: TEMPORAL__TLS_KEY_PATH
               value: "/secrets/temporal-tls.key"
             - name: DB_HOST
-              value: "/cloudsql/qa-analyst-agent:us-central1:qa-agent-db"
+              value: "/cloudsql/qa-analyst-agent-517400:us-central1:qa-agent-db"
             - name: DB_PORT
               value: "5432"
             - name: DB_NAME
@@ -56,7 +56,7 @@ spec:
                   name: qa-agent-secrets
                   key: DB_PASSWORD
             - name: PUBSUB_PROJECT_ID
-              value: "qa-analyst-agent"
+              value: "qa-analyst-agent-517400"
             - name: GCS_BUCKET_ARTIFACTS
               value: "qa-agent-artifacts"
             - name: GCS_BUCKET_TEST_RESULTS
@@ -159,7 +159,7 @@ spec:
         args:
           - "--structured-logs"
           - "--port=5432"
-          - "qa-analyst-agent:us-central1:qa-agent-db"
+          - "qa-analyst-agent-517400:us-central1:qa-agent-db"
         volumeMounts:
           - name: cloudsql
             mountPath: "/cloudsql"

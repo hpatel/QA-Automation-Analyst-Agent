@@ -143,8 +143,8 @@ docker build -f Dockerfile.worker -t qa-agent-worker:v0.1.0 .
 ### Deploy to GKE
 ```bash
 # Push to Artifact Registry
-docker push us-central1-docker.pkg.dev/qa-analyst-agent/qa-agent-docker/qa-agent-api:v0.1.0
-docker push us-central1-docker.pkg.dev/qa-analyst-agent/qa-agent-docker/qa-agent-worker:v0.1.0
+docker push us-central1-docker.pkg.dev/qa-analyst-agent-517400/qa-agent-docker/qa-agent-api:v0.1.0
+docker push us-central1-docker.pkg.dev/qa-analyst-agent-517400/qa-agent-docker/qa-agent-worker:v0.1.0
 
 # Apply Kubernetes manifests
 kubectl apply -f k8s/
