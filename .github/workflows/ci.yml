@@ -83,11 +83,6 @@ jobs:
           DEFAULT_NAMESPACE: qa-agent-test
         ports:
           - 7233:7233
-        options: >-
-          --health-cmd "curl -f http://localhost:7233/health || exit 1"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -102,6 +97,37 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Wait for integration services
+        run: |
+          python3 <<'PY'
+          import socket
+          import time
+
+          services = {
+              "PostgreSQL": ("127.0.0.1", 5432),
+              "Temporal": ("127.0.0.1", 7233),
+          }
+
+          deadline = time.monotonic() + 120
+          remaining = dict(services)
+
+          while remaining:
+              if time.monotonic() >= deadline:
+                  names = ", ".join(remaining)
+                  raise SystemExit(f"Timed out waiting for {names}")
+
+              for name, address in list(remaining.items()):
+                  try:
+                      with socket.create_connection(address, timeout=2):
+                          print(f"{name} is ready")
+                          del remaining[name]
+                  except OSError:
+                      pass
+
+              if remaining:
+                  time.sleep(2)
+          PY
 
       - name: Install dependencies
         run: uv sync --frozen --all-extras
