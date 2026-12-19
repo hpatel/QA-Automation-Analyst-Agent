@@ -13,10 +13,10 @@ permissions:
   contents: read
 
 env:
-  PROJECT_ID: qa-analyst-agent
+  PROJECT_ID: qa-analyst-agent-517400
   REGION: us-central1
   CLUSTER_NAME: qa-agent-prod
-  ARTIFACT_REGISTRY: us-central1-docker.pkg.dev/qa-analyst-agent/qa-agent-docker
+  ARTIFACT_REGISTRY: us-central1-docker.pkg.dev/qa-analyst-agent-517400/qa-agent-docker
 
 jobs:
   build-and-push:

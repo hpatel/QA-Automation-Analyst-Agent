@@ -54,11 +54,11 @@ This document lists all the crucial API endpoints, configuration, and secrets ne
 
 | Secret Name | Value |
 |-------------|-------|
-| `GCP_PROJECT_ID` | `qa-analyst-agent` |
+| `GCP_PROJECT_ID` | `qa-analyst-agent-517400` |
 | `GCP_REGION` | `us-central1` |
 | `WIF_PROVIDER` | `projects/<project-number>/locations/global/workloadIdentityPools/github-actions-pool/providers/github-provider` |
-| `WIF_SERVICE_ACCOUNT` | `github-actions@qa-analyst-agent.iam.gserviceaccount.com` |
-| `ARTIFACT_REGISTRY` | `us-central1-docker.pkg.dev/qa-analyst-agent/qa-agent-docker` |
+| `WIF_SERVICE_ACCOUNT` | `github-actions@qa-analyst-agent-517400.iam.gserviceaccount.com` |
+| `ARTIFACT_REGISTRY` | `us-central1-docker.pkg.dev/qa-analyst-agent-517400/qa-agent-docker` |
 
 ---
 
@@ -291,7 +291,7 @@ chmod +x infrastructure/provision.sh
 ### 2. Add Secrets to Secret Manager
 ```bash
 # For each secret:
-echo -n "actual-value" | gcloud secrets create secret-name --data-file=- --project=qa-analyst-agent
+echo -n "actual-value" | gcloud secrets create secret-name --data-file=- --project=qa-analyst-agent-517400
 ```
 
 ### 3. Add GitHub Repository Secrets

@@ -4,7 +4,7 @@
 
 set -euo pipefail
 
-PROJECT_ID="qa-analyst-agent"
+PROJECT_ID="qa-analyst-agent-517400"
 REGION="us-central1"
 ZONE="us-central1-a"
 CLUSTER_NAME="qa-agent-prod"
