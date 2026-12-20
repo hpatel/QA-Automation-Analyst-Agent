@@ -193,8 +193,10 @@ class Settings(BaseModel):
             return os.getenv(key, default)
 
         def get_env_bool(key: str, default: bool = False) -> bool:
-            val = os.getenv(key, "").lower()
-            return val in ("true", "1", "yes", "on")
+            val = os.getenv(key)
+            if val is None or not val.strip():
+                return default
+            return val.lower() in ("true", "1", "yes", "on")
 
         def get_env_int(key: str, default: int = 0) -> int:
             val = os.getenv(key, "")
