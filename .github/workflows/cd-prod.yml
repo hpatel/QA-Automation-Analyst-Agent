@@ -23,8 +23,8 @@ jobs:
     name: Build and Push Images
     runs-on: ubuntu-latest
     outputs:
-      api-image: ${{ steps.api-image.outputs.image }}
-      worker-image: ${{ steps.worker-image.outputs.image }}
+      api-image: ${{ steps.api-image-output.outputs.image }}
+      worker-image: ${{ steps.worker-image-output.outputs.image }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -60,6 +60,14 @@ jobs:
           push: true
           tags: ${{ env.ARTIFACT_REGISTRY }}/qa-agent-worker:${{ github.sha }}
 
+      - name: Set API Image Output
+        id: api-image-output
+        run: echo "image=${{ env.ARTIFACT_REGISTRY }}/qa-agent-api:${{ github.sha }}" >> "$GITHUB_OUTPUT"
+
+      - name: Set Worker Image Output
+        id: worker-image-output
+        run: echo "image=${{ env.ARTIFACT_REGISTRY }}/qa-agent-worker:${{ github.sha }}" >> "$GITHUB_OUTPUT"
+
   deploy-api:
     name: Deploy API
     needs: build-and-push
@@ -82,6 +90,10 @@ jobs:
 
       - name: Deploy API
         run: |
+          kubectl apply -f k8s/namespace.yaml
+          kubectl apply -f k8s/secret-provider-class.yaml
+          kubectl apply -f k8s/api-deployment.yaml
+          kubectl apply -f k8s/ingress.yaml
           kubectl set image deployment/qa-agent-api \
             api=${{ needs.build-and-push.outputs.api-image }} \
             -n qa-agent
@@ -109,6 +121,9 @@ jobs:
 
       - name: Deploy Worker
         run: |
+          kubectl apply -f k8s/namespace.yaml
+          kubectl apply -f k8s/secret-provider-class.yaml
+          kubectl apply -f k8s/worker-deployment.yaml
           kubectl set image deployment/qa-agent-worker \
             worker=${{ needs.build-and-push.outputs.worker-image }} \
             -n qa-agent

@@ -132,6 +132,19 @@ spec:
             limits:
               memory: "2Gi"
               cpu: "1000m"
+        - name: cloudsql-proxy
+          image: gcr.io/cloud-sql-connectors/cloud-sql-proxy:2.8.0
+          args:
+            - "--structured-logs"
+            - "--port=5432"
+            - "qa-analyst-agent-517400:us-central1:qa-agent-db"
+          volumeMounts:
+            - name: cloudsql
+              mountPath: "/cloudsql"
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "50m"
       volumes:
         - name: secrets
           csi:
@@ -141,17 +154,3 @@ spec:
               secretProviderClass: qa-agent-secrets
         - name: cloudsql
           emptyDir: {}
-      # Cloud SQL Proxy sidecar
-      - name: cloudsql-proxy
-        image: gcr.io/cloud-sql-connectors/cloud-sql-proxy:2.8.0
-        args:
-          - "--structured-logs"
-          - "--port=5432"
-          - "qa-analyst-agent-517400:us-central1:qa-agent-db"
-        volumeMounts:
-          - name: cloudsql
-            mountPath: "/cloudsql"
-        resources:
-          requests:
-            memory: "64Mi"
-            cpu: "50m"
