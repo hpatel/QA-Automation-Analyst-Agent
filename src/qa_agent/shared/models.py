@@ -15,6 +15,7 @@ from sqlalchemy import (
     Text,
     UniqueConstraint,
 )
+from sqlalchemy.dialects.postgresql import ARRAY as PG_ARRAY
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.dialects.postgresql import UUID as PG_UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -39,10 +40,10 @@ class Issue(Base):
     priority: Mapped[str] = mapped_column(String(10), nullable=False)
     status: Mapped[str] = mapped_column(String(30), nullable=False, default="DETECTED")
     application_ids: Mapped[list[UUID]] = mapped_column(
-        ARRAY(PG_UUID(as_uuid=True)), nullable=False, default=list
+        PG_ARRAY(PG_UUID(as_uuid=True)), nullable=False, default=list
     )
     service_ids: Mapped[list[UUID]] = mapped_column(
-        ARRAY(PG_UUID(as_uuid=True)), nullable=False, default=list
+        PG_ARRAY(PG_UUID(as_uuid=True)), nullable=False, default=list
     )
     environment: Mapped[str | None] = mapped_column(String(50))
     error_message: Mapped[str | None] = mapped_column(Text)
@@ -52,7 +53,7 @@ class Issue(Base):
     reproduction_info: Mapped[str | None] = mapped_column(Text)
     workflow_id: Mapped[str | None] = mapped_column(String(255))
     correlation_id: Mapped[UUID] = mapped_column(
-        PG_UUID(as_uuid=True), nullable=False
+        PG_UUID(as_uuid=True), nullable=False, default=uuid4
     )
     parent_issue_id: Mapped[UUID | None] = mapped_column(
         PG_UUID(as_uuid=True), ForeignKey("issues.issue_id", ondelete="SET NULL")

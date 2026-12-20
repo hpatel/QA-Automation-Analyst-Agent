@@ -5,7 +5,7 @@ from uuid import UUID, uuid4
 
 from temporalio import activity
 
-from qa_agent.shared.config import get_settings
+from qa_agent.shared.database import get_session
 from qa_agent.shared.logging import get_logger
 from qa_agent.shared.repository import (
     FlakyTestStatRepository,
@@ -115,8 +115,7 @@ async def triage_issue(issue_id: UUID) -> TriageResult:
     """Triage an issue: classify, identify applications/services, determine severity."""
     logger.info("Starting triage", issue_id=str(issue_id))
 
-    settings = get_settings()
-    async with settings.database.session() as session:
+    async with get_session() as session:
         issue_repo = IssueRepository(session)
         issue = await issue_repo.get(issue_id)
 
@@ -161,8 +160,7 @@ async def investigate_issue(issue_id: UUID, triage_result: TriageResult) -> Inve
     """Investigate issue by gathering evidence from external systems."""
     logger.info("Starting investigation", issue_id=str(issue_id))
 
-    settings = get_settings()
-    async with settings.database.session() as session:
+    async with get_session() as session:
         issue_repo = IssueRepository(session)
         issue = await issue_repo.get(issue_id)
 
@@ -222,8 +220,7 @@ async def discover_dependencies(
     """Discover affected services using the dependency graph."""
     logger.info("Starting dependency discovery", issue_id=str(issue_id))
 
-    settings = get_settings()
-    async with settings.database.session() as session:
+    async with get_session() as session:
         issue_repo = IssueRepository(session)
         issue = await issue_repo.get(issue_id)
 
@@ -279,8 +276,7 @@ async def select_environment(issue_id: UUID) -> EnvironmentSelectionResult:
     """Select the best QA/integration environment for testing."""
     logger.info("Starting environment selection", issue_id=str(issue_id))
 
-    settings = get_settings()
-    async with settings.database.session() as session:
+    async with get_session() as session:
         issue_repo = IssueRepository(session)
         issue = await issue_repo.get(issue_id)
 
@@ -331,8 +327,7 @@ async def reproduce_defect(
     """Reproduce the defect in the selected environment."""
     logger.info("Starting defect reproduction", issue_id=str(issue_id))
 
-    settings = get_settings()
-    async with settings.database.session() as session:
+    async with get_session() as session:
         issue_repo = IssueRepository(session)
         execution_repo = TestExecutionRepository(session)
         issue = await issue_repo.get(issue_id)
@@ -401,8 +396,7 @@ async def analyze_existing_tests(
     """Analyze existing tests for coverage gaps."""
     logger.info("Starting test analysis", issue_id=str(issue_id))
 
-    settings = get_settings()
-    async with settings.database.session() as session:
+    async with get_session() as session:
         issue_repo = IssueRepository(session)
         issue = await issue_repo.get(issue_id)
 
@@ -445,8 +439,7 @@ async def generate_missing_tests(
     """Generate missing regression tests."""
     logger.info("Starting test generation", issue_id=str(issue_id))
 
-    settings = get_settings()
-    async with settings.database.session() as session:
+    async with get_session() as session:
         issue_repo = IssueRepository(session)
         generated_repo = GeneratedTestRepository(session)
         issue = await issue_repo.get(issue_id)
@@ -502,8 +495,7 @@ async def validate_generated_tests(
     """Validate that generated tests detect the defect."""
     logger.info("Starting test validation", issue_id=str(issue_id))
 
-    settings = get_settings()
-    async with settings.database.session() as session:
+    async with get_session() as session:
         issue_repo = IssueRepository(session)
         generated_repo = GeneratedTestRepository(session)
         flaky_repo = FlakyTestStatRepository(session)
@@ -575,8 +567,7 @@ async def report_results(
     """Report results to Slack and Jira."""
     logger.info("Starting reporting", issue_id=str(issue_id))
 
-    settings = get_settings()
-    async with settings.database.session() as session:
+    async with get_session() as session:
         issue_repo = IssueRepository(session)
         issue = await issue_repo.get(issue_id)
 

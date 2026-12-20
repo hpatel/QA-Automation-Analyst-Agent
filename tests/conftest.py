@@ -7,15 +7,6 @@ import pytest
 from qa_agent.shared.config import Settings
 
 
-@pytest.fixture(scope="session")
-def event_loop():
-    """Create event loop for async tests."""
-    import asyncio
-    loop = asyncio.new_event_loop()
-    yield loop
-    loop.close()
-
-
 @pytest.fixture
 def mock_settings():
     """Mock settings for testing."""

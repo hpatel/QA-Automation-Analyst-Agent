@@ -66,7 +66,8 @@ class ApplicationRepository:
         app = await self.get(application_id)
         if not app:
             return None
-        for field, value in data.model_dump(exclude_unset=True).items():
+        values = data.model_dump(exclude_unset=True) if hasattr(data, "model_dump") else data
+        for field, value in values.items():
             setattr(app, field, value)
         await self.session.flush()
         await self.session.refresh(app)
@@ -78,6 +79,7 @@ class ApplicationRepository:
         if not app:
             return False
         await self.session.delete(app)
+        await self.session.flush()
         return True
 
 

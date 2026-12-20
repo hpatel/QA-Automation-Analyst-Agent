@@ -34,7 +34,7 @@ from qa_agent.shared.schemas import (
 )
 
 
-@pytest_asyncio.fixture(scope="session", autouse=True)
+@pytest_asyncio.fixture(autouse=True)
 async def setup_database():
     """Set up database for integration tests."""
     await init_db()
