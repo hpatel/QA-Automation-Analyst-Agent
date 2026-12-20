@@ -177,15 +177,19 @@ gcloud projects add-iam-policy-binding $PROJECT_ID \
     --member="serviceAccount:qa-agent-workload@$PROJECT_ID.iam.gserviceaccount.com" \
     --role="roles/monitoring.metricWriter"
 
-# Create Kubernetes service account and bind to GCP service account
-kubectl create serviceaccount qa-agent-workload --namespace=default --dry-run=client -o yaml | kubectl apply -f -
-kubectl annotate serviceaccount qa-agent-workload \
-    iam.gke.io/gcp-service-account=qa-agent-workload@$PROJECT_ID.iam.gserviceaccount.com \
-    --namespace=default --overwrite
-
 # Create namespaces
 kubectl create namespace qa-agent --dry-run=client -o yaml | kubectl apply -f -
 kubectl create namespace monitoring --dry-run=client -o yaml | kubectl apply -f -
+
+# Create Kubernetes service account and bind to GCP service account
+kubectl create serviceaccount qa-agent-workload --namespace=qa-agent --dry-run=client -o yaml | kubectl apply -f -
+kubectl annotate serviceaccount qa-agent-workload \
+    iam.gke.io/gcp-service-account=qa-agent-workload@$PROJECT_ID.iam.gserviceaccount.com \
+    --namespace=qa-agent --overwrite
+gcloud iam service-accounts add-iam-policy-binding qa-agent-workload@$PROJECT_ID.iam.gserviceaccount.com \
+    --role="roles/iam.workloadIdentityUser" \
+    --member="serviceAccount:$PROJECT_ID.svc.id.goog[qa-agent/qa-agent-workload]" \
+    --project=$PROJECT_ID
 
 # Install Secrets Store CSI Driver
 echo "Installing Secrets Store CSI Driver..."
@@ -258,6 +262,7 @@ echo "Storing remaining secrets in Secret Manager..."
 # - confluence-api-token
 # - pinecone-api-key
 # - google-api-key
+# - temporal-address
 # - temporal-api-key
 # - temporal-tls-cert
 # - temporal-tls-key
@@ -277,6 +282,7 @@ echo "   - github-token"
 echo "   - confluence-api-token"
 echo "   - pinecone-api-key"
 echo "   - google-api-key"
+echo "   - temporal-address"
 echo "   - temporal-api-key"
 echo "   - temporal-tls-cert (from Temporal Cloud)"
 echo "   - temporal-tls-key (from Temporal Cloud)"
