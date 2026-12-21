@@ -83,6 +83,11 @@ jobs:
           DEFAULT_NAMESPACE: qa-agent-test
         ports:
           - 7233:7233
+        options:
+          --health-cmd "temporal operator cluster health --address localhost:7233"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -208,7 +213,7 @@ jobs:
         run: uv pip install pip-audit
 
       - name: Run pip-audit
-        run: uv run pip-audit --desc --format=json --output=pip-audit.json || true
+        run: uv run pip-audit --desc --format=json --output=pip-audit.json
 
       - name: Upload audit results
         if: always()
