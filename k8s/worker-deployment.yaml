@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: qa-agent-worker
-  namespace: qa-agent
+  namespace: default
   labels:
     app: qa-agent-worker
 spec:
