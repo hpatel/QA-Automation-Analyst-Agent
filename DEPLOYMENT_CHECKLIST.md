@@ -43,8 +43,6 @@ This document lists all the crucial API endpoints, configuration, and secrets ne
 | `pinecone-api-key` | Pinecone API Key | ✅ |
 | `google-api-key` | Google AI Studio API Key (Gemini) | ✅ |
 | `temporal-api-key` | Temporal Cloud API Key | ✅ |
-| `temporal-tls-cert` | Temporal Cloud mTLS Certificate | ✅ |
-| `temporal-tls-key` | Temporal Cloud mTLS Private Key | ✅ |
 | `langfuse-public-key` | Langfuse Public Key | Optional |
 | `langfuse-secret-key` | Langfuse Secret Key | Optional |
 

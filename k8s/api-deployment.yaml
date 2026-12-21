@@ -15,7 +15,7 @@ spec:
       labels:
         app: qa-agent-api
       annotations:
-        secrets-store.csi.k8s.io/reload: "true"
+        secrets-store-gke.csi.k8s.io/reload: "true"
     spec:
       serviceAccountName: qa-agent-workload
       containers:

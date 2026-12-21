@@ -265,8 +265,6 @@ echo "Storing remaining secrets in Secret Manager..."
 # - google-api-key
 # - temporal-address
 # - temporal-api-key
-# - temporal-tls-cert
-# - temporal-tls-key
 # - langfuse-public-key
 # - langfuse-secret-key
 
@@ -285,8 +283,6 @@ echo "   - pinecone-api-key"
 echo "   - google-api-key"
 echo "   - temporal-address"
 echo "   - temporal-api-key"
-echo "   - temporal-tls-cert (from Temporal Cloud)"
-echo "   - temporal-tls-key (from Temporal Cloud)"
 echo "   - langfuse-public-key"
 echo "   - langfuse-secret-key"
 echo ""

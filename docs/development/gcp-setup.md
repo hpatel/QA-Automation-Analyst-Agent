@@ -358,16 +358,6 @@ helm install gcp-secrets-store gcp-secrets-store/gcp-secrets-store-csi-driver \
 # Already done above with temporal-api-key secret
 ```
 
-### 3. Configure TLS (if required)
-
-Temporal Cloud requires mTLS. Download certificates and store in Secret Manager:
-
-```bash
-# Store cert and key as secrets
-gcloud secrets create temporal-tls-cert --data-file=tls.crt --project=$PROJECT_ID
-gcloud secrets create temporal-tls-key --data-file=tls.key --project=$PROJECT_ID
-```
-
 ## Pinecone Setup
 
 ### 1. Create Pinecone Index
@@ -585,10 +575,6 @@ spec:
         fileName: "google-api-key"
       - resourceName: "projects/qa-analyst-agent-517400/secrets/temporal-api-key/versions/latest"
         fileName: "temporal-api-key"
-      - resourceName: "projects/qa-analyst-agent-517400/secrets/temporal-tls-cert/versions/latest"
-        fileName: "temporal-tls.crt"
-      - resourceName: "projects/qa-analyst-agent-517400/secrets/temporal-tls-key/versions/latest"
-        fileName: "temporal-tls.key"
       - resourceName: "projects/qa-analyst-agent-517400/secrets/langfuse-public-key/versions/latest"
         fileName: "langfuse-public-key"
       - resourceName: "projects/qa-analyst-agent-517400/secrets/langfuse-secret-key/versions/latest"
@@ -617,10 +603,6 @@ spec:
           key: GOOGLE_API_KEY
         - objectName: temporal-api-key
           key: TEMPORAL_API_KEY
-        - objectName: temporal-tls.crt
-          key: TEMPORAL_TLS_CERT
-        - objectName: temporal-tls.key
-          key: TEMPORAL_TLS_KEY
         - objectName: langfuse-public-key
           key: LANGFUSE_PUBLIC_KEY
         - objectName: langfuse-secret-key
