@@ -561,7 +561,7 @@ metadata:
   name: qa-agent-secrets
   namespace: qa-agent
 spec:
-  provider: gcp
+  provider: gke
   parameters:
     projectID: qa-analyst-agent-517400
     secrets: |
