@@ -59,6 +59,9 @@ USER qaagent
 # Add virtual environment to PATH
 ENV PATH="/app/.venv/bin:$PATH"
 
+# Add src directory to Python path
+ENV PYTHONPATH="/app/src:$PYTHONPATH"
+
 # Expose port
 EXPOSE 8080
 

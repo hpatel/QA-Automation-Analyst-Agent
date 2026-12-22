@@ -78,6 +78,7 @@ USER qaagent
 # Add virtual environment to PATH
 ENV PATH="/app/.venv/bin:$PATH"
 ENV PLAYWRIGHT_BROWSERS_PATH="/ms-playwright"
+ENV PYTHONPATH="/app/src:$PYTHONPATH"
 
 # Run the worker
 CMD ["python", "-m", "qa_agent.workers.main"]
