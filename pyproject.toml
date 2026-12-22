@@ -43,7 +43,7 @@ dependencies = [
     "alembic>=1.13.0",
     
     # Vector database
-    "pinecone>=3.0.0",
+    "pinecone>=7.0.0,<8.0.0",
     
     # Observability
     "opentelemetry-api>=1.22.0",
@@ -100,6 +100,9 @@ dev = [
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/qa_agent"]
+
+[tool.uv]
+constraint-dependencies = ["virtualenv>=21.14.10"]
 
 [tool.ruff]
 target-version = "py311"
