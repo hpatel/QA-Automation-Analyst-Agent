@@ -100,8 +100,8 @@ jobs:
           kubectl apply -f k8s/ingress.yaml
           kubectl set image deployment/qa-agent-api \
             api=${{ needs.build-and-push.outputs.api-image }} \
-            -n qa-agent
-          kubectl rollout status deployment/qa-agent-api -n qa-agent --timeout=300s
+            -n default
+          kubectl rollout status deployment/qa-agent-api -n default --timeout=300s
 
   deploy-worker:
     name: Deploy Worker
@@ -130,8 +130,8 @@ jobs:
           kubectl apply -f k8s/worker-deployment.yaml
           kubectl set image deployment/qa-agent-worker \
             worker=${{ needs.build-and-push.outputs.worker-image }} \
-            -n qa-agent
-          kubectl rollout status deployment/qa-agent-worker -n qa-agent --timeout=300s
+            -n default
+          kubectl rollout status deployment/qa-agent-worker -n default --timeout=300s
 
   post-deploy:
     name: Post-Deploy Verification

@@ -175,7 +175,17 @@ gcloud projects add-iam-policy-binding $PROJECT_ID \
 
 gcloud projects add-iam-policy-binding $PROJECT_ID \
     --member="serviceAccount:qa-agent-workload@$PROJECT_ID.iam.gserviceaccount.com" \
+    --role="roles/artifactregistry.reader"
+
+gcloud projects add-iam-policy-binding $PROJECT_ID \
+    --member="serviceAccount:qa-agent-workload@$PROJECT_ID.iam.gserviceaccount.com" \
     --role="roles/monitoring.metricWriter"
+
+# Grant Artifact Registry reader to GKE node default service account
+PROJECT_NUMBER=$(gcloud projects describe $PROJECT_ID --format='value(projectNumber)')
+gcloud projects add-iam-policy-binding $PROJECT_ID \
+    --member="serviceAccount:${PROJECT_NUMBER}-compute@developer.gserviceaccount.com" \
+    --role="roles/artifactregistry.reader"
 
 # Create Kubernetes service account and bind to GCP service account
 kubectl create serviceaccount qa-agent-workload --namespace=default --dry-run=client -o yaml | kubectl apply -f -

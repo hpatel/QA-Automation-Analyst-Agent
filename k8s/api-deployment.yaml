@@ -20,7 +20,7 @@ spec:
       serviceAccountName: qa-agent-workload
       containers:
         - name: api
-          image: us-central1-docker.pkg.dev/qa-analyst-agent-517400/qa-agent-docker/qa-agent-api:latest
+          image: us-central1-docker.pkg.dev/qa-analyst-agent-517400/qa-agent-docker/qa-agent-api:v0.1.0
           ports:
             - containerPort: 8080
           env:
