@@ -84,10 +84,11 @@ jobs:
         ports:
           - 7233:7233
         options:
-          --health-cmd "temporal operator cluster health --address localhost:7233"
+          --health-cmd "temporal operator cluster health --address $(hostname -i):7233"
           --health-interval 10s
-          --health-timeout 5s
-          --health-retries 10
+          --health-timeout 10s
+          --health-start-period 60s
+          --health-retries 60
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -114,7 +115,7 @@ jobs:
               "Temporal": ("127.0.0.1", 7233),
           }
 
-          deadline = time.monotonic() + 120
+          deadline = time.monotonic() + 300
           remaining = dict(services)
 
           while remaining:
