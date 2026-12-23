@@ -1,6 +1,5 @@
 """API module - FastAPI endpoints and routes."""
 
-from qa_agent.api.main import app
 from qa_agent.api.routes import (
     applications,
     dependencies,
@@ -11,7 +10,6 @@ from qa_agent.api.routes import (
 )
 
 __all__ = [
-    "app",
     "issues",
     "applications",
     "services",

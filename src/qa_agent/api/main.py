@@ -88,7 +88,7 @@ if __name__ == "__main__":
 
     settings = get_settings()
     uvicorn.run(
-        "qa_agent.api.main:app",
+        "qa_agent.api.main:app" if settings.app_env == "development" else app,
         host=settings.api_host,
         port=settings.api_port,
         workers=settings.api_workers,

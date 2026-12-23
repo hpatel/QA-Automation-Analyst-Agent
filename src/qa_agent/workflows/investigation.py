@@ -107,7 +107,7 @@ class IssueInvestigationWorkflow:
             child_futures = []
             for child_input in dependency_result.child_workflow_inputs:
                 child_future = workflow.start_child_workflow(
-                    ServiceInvestigationWorkflow.run,
+                    ServiceInvestigationWorkflow,
                     child_input,
                     id=f"service-investigation-{child_input['service_id']}-{correlation_id}",
                     task_queue="qa-agent-tasks",

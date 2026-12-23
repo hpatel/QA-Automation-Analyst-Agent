@@ -46,10 +46,10 @@ def setup_tracing(service_name: str, deployment_env: str = "development") -> Non
     trace.set_tracer_provider(provider)
 
     # Auto-instrument libraries
-    FastAPIInstrumentor.instrument()
-    SQLAlchemyInstrumentor.instrument()
-    HTTPXClientInstrumentor.instrument()
-    RequestsInstrumentor.instrument()
+    FastAPIInstrumentor().instrument()
+    SQLAlchemyInstrumentor().instrument()
+    HTTPXClientInstrumentor().instrument()
+    RequestsInstrumentor().instrument()
 
 
 def parse_otlp_headers(headers_str: str) -> dict:
