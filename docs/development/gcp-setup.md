@@ -251,6 +251,11 @@ echo -n "<google-api-key>" | gcloud secrets create google-api-key \
     --data-file=- \
     --project=$PROJECT_ID
 
+# LLM API key (Gemini)
+echo -n "<llm-api-key>" | gcloud secrets create llm-api-key \
+    --data-file=- \
+    --project=$PROJECT_ID
+
 # Temporal Cloud API key
 echo -n "<temporal-api-key>" | gcloud secrets create temporal-api-key \
     --data-file=- \
@@ -272,7 +277,7 @@ echo -n "<langfuse-secret-key>" | gcloud secrets create langfuse-secret-key \
 # Grant secret accessor role
 for secret in db-password slack-bot-token slack-signing-secret slack-app-token \
     jira-api-token github-token confluence-api-token pinecone-api-key \
-    google-api-key temporal-api-key langfuse-public-key langfuse-secret-key; do
+    google-api-key llm-api-key temporal-api-key langfuse-public-key langfuse-secret-key; do
     gcloud secrets add-iam-policy-binding $secret \
         --member="serviceAccount:qa-agent-workload@$PROJECT_ID.iam.gserviceaccount.com" \
         --role="roles/secretmanager.secretAccessor" \

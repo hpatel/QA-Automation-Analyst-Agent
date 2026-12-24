@@ -3,7 +3,7 @@
 from pathlib import Path
 
 import yaml
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from pydantic_settings import SettingsConfigDict
 
 
@@ -16,6 +16,19 @@ class TemporalConfig(BaseModel):
     tls_enabled: bool = Field(default=False)
     tls_cert_path: str = Field(default="")
     tls_key_path: str = Field(default="")
+
+    @field_validator("address")
+    @classmethod
+    def _clean_address(cls, v: str) -> str:
+        """Strip protocol prefixes, trailing slashes, and whitespace from Temporal address."""
+        v = v.strip()
+        # Remove protocol prefix if present
+        for prefix in ("https://", "http://", "grpc://", "grpcs://"):
+            if v.startswith(prefix):
+                v = v[len(prefix):]
+        # Remove trailing slash
+        v = v.rstrip("/")
+        return v
 
 
 class DatabaseConfig(BaseModel):
