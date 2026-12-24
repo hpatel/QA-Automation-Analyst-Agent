@@ -17,7 +17,7 @@ temporal:
   address: "${TEMPORAL__ADDRESS}"
   namespace: "${TEMPORAL__NAMESPACE}"
   api_key: "${TEMPORAL__API_KEY}"
-  tls_enabled: true
+  tls_enabled: "${TEMPORAL__TLS_ENABLED}"
   tls_cert_path: "${TEMPORAL__TLS_CERT_PATH}"
   tls_key_path: "${TEMPORAL__TLS_KEY_PATH}"
 

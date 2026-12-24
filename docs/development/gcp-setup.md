@@ -651,7 +651,7 @@ spec:
                   name: qa-agent-secrets
                   key: TEMPORAL__ADDRESS
             - name: TEMPORAL__NAMESPACE
-              value: "quickstart-qa-agent-dev"
+              value: "quickstart-qa-agent-dev.a0xdz"
             - name: TEMPORAL__API_KEY
               valueFrom:
                 secretKeyRef:
@@ -833,7 +833,7 @@ spec:
                   name: qa-agent-secrets
                   key: TEMPORAL__ADDRESS
             - name: TEMPORAL__NAMESPACE
-              value: "quickstart-qa-agent-dev"
+              value: "quickstart-qa-agent-dev.a0xdz"
             - name: TEMPORAL__API_KEY
               valueFrom:
                 secretKeyRef:
