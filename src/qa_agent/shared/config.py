@@ -11,7 +11,7 @@ class TemporalConfig(BaseModel):
     """Temporal configuration."""
 
     address: str = Field(default="localhost:7233")
-    namespace: str = Field(default="qa-agent-dev")
+    namespace: str = Field(default="quickstart-qa-agent-dev")
     api_key: str = Field(default="")
     tls_enabled: bool = Field(default=False)
     tls_cert_path: str = Field(default="")
