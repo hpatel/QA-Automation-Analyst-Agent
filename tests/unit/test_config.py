@@ -52,7 +52,7 @@ class TestTemporalConfig:
         """Test default configuration values."""
         config = TemporalConfig()
         assert config.address == "localhost:7233"
-        assert config.namespace == "qa-agent-dev"
+        assert config.namespace == "quickstart-qa-agent-dev"
         assert config.api_key == ""
         assert config.tls_enabled is False
 

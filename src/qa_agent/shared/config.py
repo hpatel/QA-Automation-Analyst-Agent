@@ -226,7 +226,7 @@ class Settings(BaseModel):
             gcp_zone=get_env("GCP_ZONE", "us-central1-a"),
             temporal=TemporalConfig(
                 address=get_env("TEMPORAL__ADDRESS", "localhost:7233"),
-                namespace=get_env("TEMPORAL__NAMESPACE", "qa-agent-dev"),
+                namespace=get_env("TEMPORAL__NAMESPACE", "quickstart-qa-agent-dev"),
                 api_key=get_env("TEMPORAL__API_KEY", ""),
                 tls_enabled=get_env_bool("TEMPORAL__TLS_ENABLED", False),
                 tls_cert_path=get_env("TEMPORAL__TLS_CERT_PATH", ""),

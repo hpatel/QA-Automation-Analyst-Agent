@@ -14,7 +14,7 @@ api:
 
 temporal:
   address: "localhost:7233"  # Local Temporal for development
-  namespace: "qa-agent-dev"
+  namespace: "quickstart-qa-agent-dev"
   api_key: ""  # Not needed for local
   tls_enabled: false
 
