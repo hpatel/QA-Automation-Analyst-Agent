@@ -286,7 +286,7 @@ async def select_environment(issue_id: UUID) -> EnvironmentSelectionResult:
         # TODO: Implement actual environment selection logic
         # - Query environment profiles
         # - Match application/service versions
-        # - Check health checks
+        # - Check s
         # - Validate automation capabilities
 
         environment_name = issue.environment or "staging"
